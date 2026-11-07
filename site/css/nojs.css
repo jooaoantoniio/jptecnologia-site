@@ -1,0 +1,19 @@
+/*
+ * Carregado só quando o JavaScript está desligado (via <noscript>): o botão do menu não funcionaria,
+ * então ele some e a navegação fica sempre visível, abaixo do logo.
+ */
+.header__inner {
+  flex-wrap: wrap;
+}
+
+.header__toggle {
+  display: none;
+}
+
+.header__nav {
+  position: static;
+  display: block;
+  flex-basis: 100%;
+  border: 0;
+  background: transparent;
+}

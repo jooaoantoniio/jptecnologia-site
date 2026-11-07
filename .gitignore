@@ -1,0 +1,8 @@
+# Sistema e editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# Vercel CLI
+.vercel/

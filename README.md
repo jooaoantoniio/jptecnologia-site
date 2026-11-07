@@ -1,0 +1,69 @@
+# Site — Toolkit Técnico (JP Tecnologia)
+
+Site estático de divulgação do app **Toolkit Técnico**, publicado em https://jptecnologia.com.br.
+HTML5 + CSS puro + JavaScript mínimo. Sem frameworks, sem bibliotecas e sem build: a pasta `site/` é publicada como está.
+
+## Estrutura
+
+```
+site/
+  index.html            página única (âncoras: #recursos, #como-funciona, #planos, #duvidas)
+  termos.html           termos de uso (rascunho, [TEXTO A DEFINIR])
+  privacidade.html      política de privacidade (rascunho LGPD, [TEXTO A DEFINIR])
+  404.html              página de erro
+  css/styles.css        estilos
+  js/main.js            configuração de preços/links, ano do rodapé e menu móvel
+  assets/               logo, ícones e imagens
+```
+
+## Trocar preços, quantidades e links
+
+Edite **só** o objeto `CONFIG` no topo de `site/js/main.js`. O HTML também traz os valores escritos
+(para o site funcionar sem JavaScript e para os buscadores): ao definir os preços finais, atualize também
+os mesmos valores no `index.html` (procure por `data-config=`).
+
+Os planos com preço numérico também entram nos dados estruturados (JSON-LD) pelo `main.js`. Para os
+buscadores que não executam JavaScript, copie as mesmas ofertas para o bloco `<script type="application/ld+json">`
+do `index.html` (hoje só o teste grátis, R$ 0, está lá, porque os outros preços ainda são `[00]`).
+
+## Imagens
+
+- `assets/app-preview.webp` (1600 × 1000) e `assets/app-preview-800.webp` (800 × 500), proporção 16:10:
+  **provisórias**. Troque as duas por um print real do app, em WebP, nos mesmos tamanhos.
+- `assets/jp-icon.ico`, `jp-icon-256.png`, `jp-icon-1024.png`, `jp-icon-72.webp`, `jp-icon-48.webp`,
+  `favicon-32.png`, `apple-touch-icon.png` (180, fundo sólido): provisórios, gerados a partir do logotipo do app.
+- `assets/og-image.png` (1200 × 630): imagem de compartilhamento (logo + "Toolkit Técnico").
+
+## Desempenho
+
+- A fonte Inter (Google Fonts) carrega sem bloquear a renderização: o link começa com `media="print"` e o
+  `main.js` o ativa. Sem JavaScript, o `<noscript>` carrega a fonte e o `css/nojs.css` (menu sempre aberto).
+- A fonte de reserva "Inter Fallback" tem as métricas da Inter, para a troca de fonte não deslocar o layout.
+- Pesos usados: 400, 600 e 800. Se usar outro peso no CSS, acrescente-o no link do Google Fonts.
+
+## Cache e versões de arquivos
+
+O `site/vercel.json` manda o navegador guardar `css/`, `js/` e `assets/` por **1 ano** (`immutable`).
+Por isso, ao alterar um desses arquivos, troque o endereço dele, senão quem já visitou o site continua vendo o antigo:
+
+- CSS e JS: aumente a versão nos 4 HTML (`styles.css?v=1` → `?v=2`, o mesmo para `nojs.css` e `main.js`).
+- Imagens: use um nome novo (ex.: `app-preview-2.webp`) ou acrescente `?v=2` no `src`/`srcset`.
+
+O HTML não tem cache longo: as páginas atualizam assim que o deploy termina.
+
+## Segurança (cabeçalhos em `site/vercel.json`)
+
+- `Content-Security-Policy`: só scripts, estilos e imagens do próprio site; estilos de `fonts.googleapis.com` e
+  fontes de `fonts.gstatic.com`; sem frames, sem plugins. Por isso não use `style=""`, `onclick=""` nem `<script>` com
+  código dentro do HTML (o JSON-LD é permitido porque não é executado). Se incluir um serviço externo (análise de
+  visitas, chat, vídeo), acrescente o domínio dele na diretiva correspondente.
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`,
+  `Permissions-Policy` (sem câmera, microfone ou localização) e `Strict-Transport-Security` (HTTPS por 2 anos).
+
+## Publicar
+
+Veja o passo a passo completo em [PUBLICACAO.md](PUBLICACAO.md).
+
+## Ver localmente
+
+Qualquer servidor estático na pasta `site/` serve. Por exemplo: `npx serve site`.
