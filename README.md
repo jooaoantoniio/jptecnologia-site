@@ -66,4 +66,14 @@ Veja o passo a passo completo em [PUBLICACAO.md](PUBLICACAO.md).
 
 ## Ver localmente
 
-Qualquer servidor estático na pasta `site/` serve. Por exemplo: `npx serve site`.
+Sem instalar nada (só precisa do Node.js):
+
+- **Dois cliques em `abrir-site-local.bat`**: abre o navegador em http://localhost:8080 e liga o servidor
+  (feche a janela preta para desligar); ou
+- no terminal, na pasta do projeto: `node servidor-local.mjs` (porta diferente: `node servidor-local.mjs site 3000`).
+
+O `servidor-local.mjs` aplica os mesmos cabeçalhos de segurança do `site/vercel.json` (CSP etc.) e a compressão,
+como na hospedagem, mas **sem** o cache de 1 ano: as edições aparecem ao recarregar a página (F5).
+
+Abrir o `index.html` direto do disco (duplo clique) também funciona, mas a página 404 e os cabeçalhos
+de segurança só existem com o servidor.
