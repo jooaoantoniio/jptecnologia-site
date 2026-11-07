@@ -6,19 +6,17 @@
 
 /* ============================================================
  * CONFIGURAÇÃO — troque preços, quantidades e links SÓ AQUI.
- * Preços: use número com vírgula ou ponto (ex.: "29,90"). Enquanto
- * estiverem como "[00]", aparecem assim no site.
+ * Preços: use número com vírgula ou ponto (ex.: "29,90"). Ao mudar um preço aqui, mude também o
+ * valor escrito no index.html (data-config) e as ofertas do JSON-LD, para os buscadores.
  * ============================================================ */
 const CONFIG = {
-  /** Quantos computadores cada plano pago permite ao mesmo tempo. */
-  computadores: "[N]",
   /** Quantos meses grátis o plano anual equivale (em relação ao mensal). */
-  mesesGratis: "[X]",
+  mesesGratis: "2",
   planos: {
     teste: { preco: "0" },
-    mensal: { preco: "[00]" },
-    anual: { preco: "[00]" },
-    vitalicia: { preco: "[00]" },
+    mensal: { preco: "19,90" },
+    anual: { preco: "199,00" },
+    vitalicia: { preco: "397,00" },
   },
   links: {
     download: "#",
