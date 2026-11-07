@@ -23,6 +23,10 @@ Com o repositório no GitHub, cada `git push` publica o site sozinho.
 
 ## 2. Publicar na Vercel
 
+> **Atenção:** o Root Directory precisa ser `site`. Com `.` (padrão), a Vercel publica a raiz do repositório,
+> onde não há `index.html`, e todas as páginas dão 404. Para corrigir depois: **Settings → Build and Deployment →
+> Root Directory** → `site` → *Save* e, em **Deployments**, *Redeploy* no último deploy.
+
 ### Opção A: pelo painel (com GitHub)
 
 1. Entre em https://vercel.com (pode usar a conta do GitHub) → **Add New… → Project**.
@@ -60,7 +64,18 @@ Rodando dentro de `site/`, a pasta publicada já é a certa e o `vercel.json` é
 4. A Vercel vai mostrar os dois domínios como **Invalid Configuration** e listar os registros DNS que
    faltam. Anote os valores e siga para o passo 4.
 
-## 4. Configurar o DNS no Registro.br
+## 4. Configurar o DNS
+
+> **Situação atual do domínio (conferida em 07/11/2026):** o `jptecnologia.com.br` **não** usa os servidores DNS
+> do Registro.br. Ele usa `dns1` a `dns4.jptecnologia.com.br`, da hospedagem atual, e o e-mail está nessa
+> hospedagem (registros MX `mx-vip-01` e `mx-vip-02.uni5.net`). Hoje o domínio responde "Acesso negado" (Apache)
+> e o `www` aponta para uma CDN (`azion.tcdn.com.br`).
+>
+> Por isso, **crie os registros no painel DNS da hospedagem atual (Uni5)**, e não no Registro.br. Se trocar os
+> servidores DNS para os do Registro.br, a zona atual deixa de valer: o e-mail para de funcionar até você recriar
+> os registros MX (e TXT/SPF) lá.
+
+Os passos abaixo valem para o painel de DNS onde a zona estiver (hospedagem atual ou Registro.br):
 
 1. Entre em https://registro.br → **Painel** → clique no domínio **jptecnologia.com.br**.
 2. Em **DNS**, confira se o domínio usa os **servidores DNS do Registro.br** (modo "Utilizar os servidores do
