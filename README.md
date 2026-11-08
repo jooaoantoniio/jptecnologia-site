@@ -39,7 +39,10 @@ do `index.html` (hoje só o teste grátis, R$ 0, está lá, porque os outros pre
 - A fonte Inter (Google Fonts) carrega sem bloquear a renderização: o link começa com `media="print"` e o
   `main.js` o ativa. Sem JavaScript, o `<noscript>` carrega a fonte e o `css/nojs.css` (menu sempre aberto).
 - A fonte de reserva "Inter Fallback" tem as métricas da Inter, para a troca de fonte não deslocar o layout.
-- Pesos usados: 400, 600 e 800. Se usar outro peso no CSS, acrescente-o no link do Google Fonts.
+- A Inter vem como fonte variável (`wght@400..700`): um único arquivo para todos os pesos, o que evita várias
+  trocas de fonte (e recálculos de layout) durante a abertura. Use pesos entre 400 e 700.
+- Animações: só `transform` e `opacity`, com IntersectionObserver no `main.js`; tudo desligado com
+  `prefers-reduced-motion: reduce`. Sem JavaScript, nada fica escondido.
 
 ## Cache e versões de arquivos
 

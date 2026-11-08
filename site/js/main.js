@@ -107,8 +107,66 @@ function enableWebFont() {
   if (link) link.media = "all";
 }
 
+/** Borda inferior do cabeçalho só depois de rolar a página. */
+function setupHeaderBorder() {
+  const header = document.querySelector(".header");
+  if (!header) return;
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Brilho radial que segue o cursor nos cards (só com mouse e sem preferência por menos movimento). */
+function setupCardGlow() {
+  if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      const card = event.target.closest && event.target.closest(".card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--y", `${event.clientY - rect.top}px`);
+      card.classList.add("is-glowing");
+    },
+    { passive: true },
+  );
+  document.addEventListener("pointerout", (event) => {
+    const card = event.target.closest && event.target.closest(".card");
+    if (card && !card.contains(event.relatedTarget)) card.classList.remove("is-glowing");
+  });
+}
+
+/** Entrada suave dos blocos ao rolar (fade + subida de 12px). Sem suporte ou com menos movimento, tudo já aparece. */
+function setupReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length || reducedMotion || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -40px 0px", threshold: 0.05 },
+  );
+  // Blocos já visíveis na abertura não são escondidos (evita "piscar" o que está na tela).
+  items.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-visible");
+    else observer.observe(el);
+  });
+  document.documentElement.classList.add("has-reveal");
+}
+
 enableWebFont();
 applyConfig();
 applyStructuredData();
 applyYear();
 setupMenu();
+setupHeaderBorder();
+setupCardGlow();
+setupReveal();
